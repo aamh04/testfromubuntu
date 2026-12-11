@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout action implementation
-        uses: action/checkout@v3
+        uses: actions/checkout@v3
 
       - name: install cowsay application
         run: |
