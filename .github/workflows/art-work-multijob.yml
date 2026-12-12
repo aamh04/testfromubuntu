@@ -18,9 +18,22 @@ jobs:
       - name: Pause for 30 seconds
         run: sleep 30
 
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: my-artifact
+          path: tux.txt
+
   test_job_2:
+    needs: build_job_1
     runs-on: ubuntu-latest
     steps:
+
+      - name: Use the artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: my-artifact
+
       - name: Pause for 10 seconds
         run: sleep 10
 
@@ -28,8 +41,15 @@ jobs:
         run: grep -i "tux" tux.txt
 
   deploy_job_3:
+    needs: test_job_2
     runs-on: ubuntu-latest
     steps:
+      - name: Use the artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: my-artifact
+
+
       - name: Display tux.txt
         run: cat tux.txt
 
