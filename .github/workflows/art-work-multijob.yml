@@ -25,10 +25,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: my-artifact
-          path: tux.txt
-
-          name: my-dir-art
-          path: ~/testdir
+          path: |
+            tux.txt
+            ~/testdir
 
   test_job_2:
     needs: build_job_1
@@ -60,8 +59,6 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: my-artifact
-          name: my-dir-art
-
 
       - name: Display tux.txt
         run: cat tux.txt
