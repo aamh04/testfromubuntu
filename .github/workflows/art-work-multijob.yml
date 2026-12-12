@@ -19,7 +19,8 @@ jobs:
         run: sleep 30
 
   test_job_2:
-
+    runs-on: ubuntu-latest
+    steps:
       - name: Pause for 10 seconds
         run: sleep 10
 
@@ -27,7 +28,8 @@ jobs:
         run: grep -i "tux" tux.txt
 
   deploy_job_3:
-
+    runs-on: ubuntu-latest
+    steps:
       - name: Display tux.txt
         run: cat tux.txt
 
