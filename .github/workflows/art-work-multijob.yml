@@ -9,8 +9,8 @@ jobs:
 
       - name: Install cowsay
         run: |
-          apt-get update
-          apt-get install -y cowsay
+          sudo apt-get update
+          sudo apt-get install -y cowsay
 
       - name: Generate ASCII tux
         run: cowsay -f tux "I am not a dragom, but a tux" >> tux.txt
