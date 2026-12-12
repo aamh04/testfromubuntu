@@ -18,6 +18,9 @@ jobs:
       - name: Pause for 30 seconds
         run: sleep 30
 
+      - name: Creating directory
+        run: mkdir -p ~/testdir
+
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:
@@ -33,6 +36,12 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: my-artifact
+
+      - name: download file to test dir
+        uses: actions/download-artifact@v8
+        with:
+          name: my-artifact
+          path: ~/testdir
 
       - name: Pause for 10 seconds
         run: sleep 10
@@ -55,3 +64,6 @@ jobs:
 
       - name: Simulate deployment
         run: echo "Deploying tux.txt"
+
+      - name: list the file
+        run: ls ~/testdir
