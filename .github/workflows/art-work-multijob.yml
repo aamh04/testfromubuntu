@@ -27,6 +27,9 @@ jobs:
           name: my-artifact
           path: tux.txt
 
+          name: my-dir-art
+          path: ~/testdir
+
   test_job_2:
     needs: build_job_1
     runs-on: ubuntu-latest
@@ -57,6 +60,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: my-artifact
+          name: my-dir-art
 
 
       - name: Display tux.txt
