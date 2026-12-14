@@ -2,7 +2,7 @@ name: Hello World
 on: push
 jobs:
  hello-job:
-  runs-on: self-hosted 
+  runs-on: ubuntuws
   steps:
    - name: Echo text
      run: echo "Hello, World! This is Anu from ubuntuws" 
