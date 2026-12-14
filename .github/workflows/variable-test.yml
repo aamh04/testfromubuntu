@@ -1,0 +1,20 @@
+name: Exploring Variables and Secrets
+
+on:
+  push:
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create kubernetes deployment
+        run: kubectl create deployment web --image=nginx --replicas=2
+
+      - name: Expose the web port
+        run: kubectl expose deployment web --port=80 --type=NodePort
+
+      - name: Fetch web url
+        run: echo "minikube service web --url" >> $WEB_URL
+
+      - name: curl the output
+        run: curl $WEB_URL
