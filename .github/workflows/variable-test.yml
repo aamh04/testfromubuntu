@@ -10,7 +10,7 @@ jobs:
       - name: Create kubernetes deployment
         run: kubectl create deployment web --image=nginx --replicas=2
 
-      - name: Expose the web port
+      - name: Expose the web ports
         run: kubectl expose deployment web --port=80 --type=NodePort
 
       - name: Fetch web url
