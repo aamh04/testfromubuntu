@@ -7,7 +7,7 @@ jobs:
   docker:
     runs-on: self-hosted
     steps:
-      - name: Create kubernetes deployments
+      - name: Create kubernetes deployment
         run: kubectl create deployment web --image=nginx --replicas=2
 
       - name: Expose the web ports
