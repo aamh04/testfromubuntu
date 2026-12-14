@@ -14,7 +14,7 @@ jobs:
         run: kubectl expose deployment web --port=80 --type=NodePort
 
       - name: Fetch web url
-        run: echo "minikube service web --url" >> $WEB_URL
+        run: echo "WEB_URL=$(minikube service web --url)" >> "$GITHUB_ENV"
 
       - name: curl the output
         run: curl $WEB_URL
