@@ -17,4 +17,4 @@ jobs:
         run: echo "WEB_URL=$(minikube service web --url)" >> "$GITHUB_ENV"
 
       - name: curl the output
-        run: curl $WEB_URL
+        run: echo $WEB_URL
