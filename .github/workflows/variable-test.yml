@@ -16,10 +16,7 @@ jobs:
           sleep 60
 
       - name: Fetch web url
-        run: | 
-          set -e
-          URL=$(minikube service web --url)
-          echo "WEB_URL=$URL" >> "$GITHUB_ENV"
+        run: echo "WEB_URL=$(minikube service web --url)" >> "$GITHUB_ENV"
 
       - name: curl the output
         run: echo $WEB_URL
