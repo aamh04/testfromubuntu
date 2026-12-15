@@ -18,6 +18,7 @@ jobs:
      - name: Expose the web ports
        run: | 
          kubectl expose deployment web --port=$PORT_NUM --type=$SVC_TYPE
+          sleep 60
 
      - name: Fetch web url
        run: echo "WEB_URL=$(minikube service web --url)" >> "$GITHUB_ENV"
