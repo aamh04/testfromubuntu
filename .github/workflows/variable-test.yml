@@ -7,21 +7,18 @@ jobs:
   docker:
     runs-on: self-hosted
     steps:
-      - name: Debug env fix
-        run: |
-          whoami
-          echo "HOME=$HOME"
-          echo "MINIKUBE_HOME=$MINIKUBE_HOME"
-          which minikube kubectl
-          ls -ld "$HOME/.minikube"
-          minikube profile list
 
       - name: Create kubernetes deployment
-        run: kubectl create deployment web --image=nginx --replicas=2
+        env:
+          kub_image: nginx
+        run: kubectl create deployment web --image=$kub_image --replicas=2
 
       - name: Expose the web ports
+        env:
+          PORT_NUM: 80
+          SVC_TYPE: NodePort
         run: | 
-          kubectl expose deployment web --port=80 --type=NodePort
+          kubectl expose deployment web --port=$PORT_NUM --type=$SVC_TYPE
           sleep 60
 
       - name: Fetch web url
