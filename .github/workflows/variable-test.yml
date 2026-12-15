@@ -7,6 +7,15 @@ jobs:
   docker:
     runs-on: self-hosted
     steps:
+      - name: Debug env
+        run: |
+          whoami
+          echo "HOME=$HOME"
+          echo "MINIKUBE_HOME=$MINIKUBE_HOME"
+          which minikube kubectl
+          ls -ld "$HOME/.minikube"
+          minikube profile list
+
       - name: Create kubernetes deployment
         run: kubectl create deployment web --image=nginx --replicas=2
 
