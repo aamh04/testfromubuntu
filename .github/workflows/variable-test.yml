@@ -9,18 +9,18 @@ jobs:
     kub_image: nginx
     PORT_NUM: 80
     SVC_TYPE: NodePort
-      runs-on: self-hosted
-      steps:
+   runs-on: self-hosted
+   steps:
 
-        - name: Create kubernetes deployment
-          run: kubectl create deployment web --image=$kub_image --replicas=2
+     - name: Create kubernetes deployment
+       run: kubectl create deployment web --image=$kub_image --replicas=2
 
-        - name: Expose the web ports
-          run: | 
-            kubectl expose deployment web --port=$PORT_NUM --type=$SVC_TYPE
+     - name: Expose the web ports
+       run: | 
+         kubectl expose deployment web --port=$PORT_NUM --type=$SVC_TYPE
 
-        - name: Fetch web url
-          run: echo "WEB_URL=$(minikube service web --url)" >> "$GITHUB_ENV"
+     - name: Fetch web url
+       run: echo "WEB_URL=$(minikube service web --url)" >> "$GITHUB_ENV"
 
-        - name: curl the output
-          run: curl $WEB_URL
+     - name: curl the output
+       run: curl $WEB_URL
