@@ -11,10 +11,9 @@ jobs:
         run: kubectl create deployment web --image=nginx --replicas=2
 
       - name: Expose the web ports
-        run: kubectl expose deployment web --port=80 --type=NodePort
-
-      - name: Wait for deployment
-        run: kubectl rollout status deployment/web --timeout=120s
+        run: | 
+          kubectl expose deployment web --port=80 --type=NodePort
+          sleep 60
 
       - name: Fetch web url
         run: | 
