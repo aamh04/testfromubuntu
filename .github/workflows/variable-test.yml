@@ -7,7 +7,7 @@ jobs:
   docker:
     runs-on: self-hosted
     steps:
-      - name: Debug env
+      - name: Debug env fix
         run: |
           whoami
           echo "HOME=$HOME"
