@@ -13,7 +13,7 @@ jobs:
    steps:
 
      - name: Create kubernetes deployment
-       run: kubectl create deployment web --image=$kub_image --replicas=2
+       run: kubectl create deployment web --image=${{ env.kub_image }} --replicas=2
 
      - name: Expose the web ports
        run: | 
