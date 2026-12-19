@@ -38,9 +38,7 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: Display inputs
-        run: |
-#          echo "Log level: ${{ inputs.loglevel }}"
-          echo "Log level: $LEVEL"
+        run: echo "Log level: $LEVEL"
 
         env:
           LEVEL: ${{ inputs.loglevel }}
