@@ -2,6 +2,14 @@ name: Exploring Variables and Secrets
 
 on:
   push:
+  workflow_dispatch:
+    inputs:
+      loglevel:
+        description: 'Log Level'
+        required: true
+        default: 'warning'
+        type: choice
+        options: [info, warnning, debug]
 
 jobs:
   docker:
@@ -25,3 +33,10 @@ jobs:
 
      - name: curl the output
        run: curl $WEB_URL
+
+  log-the-inputs:
+    runs-on: self-hosted
+    steps:
+      - name: Display inputs
+        run: |
+          echo "Log level: ${{ inputs.loglevel }}"
