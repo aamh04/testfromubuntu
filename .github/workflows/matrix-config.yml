@@ -1,19 +1,22 @@
-name: Matrix Configuration
+name: Matrix Configuration additional features
 
 on:
-  push:
   workflow_dispatch:
 
 jobs:
   deploy:
-    continue-on-error: true
     strategy:
+      fail-fast: false
+      max-parallel: 2
       matrix:
-        os: [ubuntu-latest, self-hosted, windows-latest]
+        os: [ubuntu-latest, self-hosted, windows-latest, ubuntu-20.04]
         image: [hello-world, alpine]
         exclude:
           - os: windows-latest
             image: alpine
+        include:
+          - os: ubuntu-20.04
+            image: amd64/alpine
     runs-on: ${{ matrix.os }}
     steps:
       - name: Echo docker details
