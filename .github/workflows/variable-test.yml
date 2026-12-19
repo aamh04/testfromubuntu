@@ -13,6 +13,7 @@ on:
 
 jobs:
   docker:
+    if: false
     env:
       kub_image: nginx
       PORT_NUM: 80
@@ -40,6 +41,5 @@ jobs:
       - name: Display inputs
         run: |
           echo "Log level: $LEVEL"
-
         env:
           LEVEL: ${{ inputs.loglevel }}
