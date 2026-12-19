@@ -1,4 +1,4 @@
-name: Exploring Variables and Secrets
+name: Exploring input variables
 
 on:
   push:
@@ -9,37 +9,37 @@ on:
         required: true
         default: 'warning'
         type: choice
-        options: [info, warnning, debug]
+        options: [info, warning, debug]
 
 jobs:
   docker:
-   env:
-    kub_image: nginx
-    PORT_NUM: 80
-    SVC_TYPE: NodePort
-   runs-on: self-hosted
-   steps:
+    env:
+      kub_image: nginx
+      PORT_NUM: 80
+      SVC_TYPE: NodePort
+    runs-on: self-hosted
+    steps:
 
-     - name: Create kubernetes deployment
-       run: kubectl create deployment web --image=${{ env.kub_image }} --replicas=2
+      - name: Create kubernetes deployment
+        run: kubectl create deployment web --image=${{ env.kub_image }} --replicas=2
 
-     - name: Expose the web ports
-       run: |
-         kubectl expose deployment web --port=$PORT_NUM --type=$SVC_TYPE
+      - name: Expose the web ports
+        run: |
+          kubectl expose deployment web --port=$PORT_NUM --type=$SVC_TYPE
           sleep 60
 
-     - name: Fetch web url
-       run: echo "WEB_URL=$(minikube service web --url)" >> "$GITHUB_ENV"
+      - name: Fetch web url
+        run: echo "WEB_URL=$(minikube service web --url)" >> "$GITHUB_ENV"
 
-     - name: curl the output
-       run: curl $WEB_URL
+      - name: curl the output
+        run: curl $WEB_URL
 
   log-the-inputs:
-   runs-on: self-hosted
-   steps:
-     - name: Display inputs
-       run: echo "Log level: $LEVEL"
+    runs-on: self-hosted
+    steps:
+      - name: Display inputs
+        run: |
+          echo "Log level: $LEVEL"
 
-       env:
-         LEVEL: ${{ inputs.loglevel }}
-
+        env:
+          LEVEL: ${{ inputs.loglevel }}
