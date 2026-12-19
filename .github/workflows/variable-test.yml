@@ -19,13 +19,13 @@ jobs:
     SVC_TYPE: NodePort
    runs-on: self-hosted
    steps:
-        
+
      - name: Create kubernetes deployment
        if: flase
        run: kubectl create deployment web --image=${{ env.kub_image }} --replicas=2
 
      - name: Expose the web ports
-       run: | 
+       run: |
          kubectl expose deployment web --port=$PORT_NUM --type=$SVC_TYPE
           sleep 60
 
